@@ -60,4 +60,9 @@ Unit tests cover validation and search escaping. API and UI workflows are checke
 ![Internship Tracker](docs/app.png)
 
 ## AI development experience
-_To be written after using Code0: how you used it, and 3–5 tasks. See docs/CODE0_LOG.md._
+I used the Code0 (CodeZero) VS Code extension with a free OpenRouter model. I also used Claude to generate the initial project code and to guide setup and fixes.
+
+Code0 activities (details in [docs/CODE0_LOG.md](docs/CODE0_LOG.md)):
+
+1. *Understanding the application:* Code0 explained how data travels from the form to MongoDB. I checked its explanation against the files.
+2. *Deadline highlighting:* Code0 planned the feature. It marked the first step done, but the code was not in the file, and it then hit the free daily limit. I added the code with Claude's help and tested it.
