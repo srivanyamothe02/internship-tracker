@@ -1,12 +1,24 @@
 import { STATUSES } from '../constants.js';
+function toDateString(date) {
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return ${date.getFullYear()}-${month}-${day};
+}
 
+// True if the deadline is today or in the next 3 days (local time).
+function isDueSoon({ deadline, status }) {
+  if (!deadline || status === 'Offer' || status === 'Rejected') return false;
+  const today = new Date();
+  const limit = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 3);
+  return deadline >= toDateString(today) && deadline <= toDateString(limit);
+}
 export default function ApplicationList({ applications, onEdit, onDelete, onStatusChange }) {
   if (!applications.length) return <p>No applications found.</p>;
 
   return (
     <ul className="list">
       {applications.map((application) => (
-        <li key={application._id} className="card">
+        <li key={application._id} className={isDueSoon(application) ? 'card due-soon' : 'card'}>
           <div>
             <h3>{application.role}</h3>
             <p>{application.company}</p>
