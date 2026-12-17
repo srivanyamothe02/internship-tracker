@@ -22,3 +22,4 @@ button.danger { background: #fff; border-color: #b3261e; color: #b3261e; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .notes { white-space: pre-wrap; margin-top: 6px; }
 .error { color: #b3261e; }
+.highlight-deadline { background-color: #fef9c3; border-left: 4px solid #f59e0b; }
